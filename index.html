@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебная карта качества воды Москвы-реки и мест накопления отходов в Марьине.">
+  <title>Экоатлас — Марьино и Москва-река</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="leaflet.js"></script>
+  <script defer src="map-data.js"></script>
+  <script defer src="map-navigation.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#objects-heading">К объектам</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 22C3 8 16 10 26 4c1 14-4 23-17 20M5 28l14-14M13 20v-5"/></svg></span> Экоатлас</a>
+      <nav aria-label="Разделы сайта">
+        <a href="#map">Карта</a>
+        <a href="#about">О данных</a>
+        <a href="#contacts">Куда обращаться</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="place">Москва  /  Марьино</p>
+        <h1 id="page-title">Экологическая карта</h1>
+        <p class="territory">Москва-река от плотины Перерва до Бесединского моста и прилегающие кварталы Марьина.</p>
+      </div>
+      <div class="revision">
+        <span>Данные обновлены</span>
+        <time id="updated">Загрузка…</time>
+      </div>
+    </section>
+    <section class="workspace" aria-label="Карта и список экологических объектов">
+      <aside class="catalogue" aria-labelledby="objects-heading">
+        <div class="catalogue-head">
+          <div class="catalogue-title"><h2 id="objects-heading">Объекты</h2><button id="reset-all" class="text-button" type="button" hidden>Сбросить</button><output id="count" aria-live="polite"></output></div>
+          <fieldset id="category-filter">
+            <legend class="sr-only">Категория</legend>
+            <button type="button" class="chip" data-category="" aria-pressed="true">Все</button>
+            <button type="button" class="chip" data-category="water" aria-pressed="false"><i class="swatch water" aria-hidden="true"></i> Вода</button>
+            <button type="button" class="chip" data-category="waste" aria-pressed="false"><i class="swatch waste" aria-hidden="true"></i> Отходы</button>
+          </fieldset>
+          <div class="filters">
+            <label class="sr-only" for="status">Статус сведений</label>
+            <select id="status">
+              <option value="">Все статусы</option>
+              <option value="confirmed">Подтверждено источником</option>
+              <option value="needs_check">Требует проверки</option>
+            </select>
+            <label class="sr-only" for="search">Название, улица или номер записи</label>
+            <input id="search" type="search" placeholder="Название, улица или номер записи">
+          </div>
+        </div>
+        <div id="detail" hidden>
+          <button type="button" id="back">← К списку объектов</button>
+          <div id="detail-content"></div>
+        </div>
+        <ul class="results" id="results"></ul>
+        <p class="empty" id="empty" hidden>Объекты не найдены. Измените условия поиска или <button type="button" class="text-button" id="clear">сбросьте фильтры</button>.</p>
+        <div class="pager" aria-label="Переключение объектов">
+          <button type="button" id="previous" aria-label="Предыдущий объект">←</button>
+          <span id="position" aria-live="polite">Выберите объект</span>
+          <button type="button" id="next" aria-label="Следующий объект">→</button>
+        </div>
+      </aside>
+      <div class="map-panel">
+        <div class="map-header">
+          <h2 id="map-heading">Марьино и Москва-река</h2>
+          <div class="map-actions">
+            <button type="button" id="expand" aria-pressed="false">Развернуть</button>
+            <button type="button" id="reset-view">Вся территория</button>
+          </div>
+        </div>
+        <div id="map" aria-label="Интерактивная карта Марьина"></div>
+        <div class="legend" aria-label="Легенда">
+          <span><i class="swatch water" aria-hidden="true"></i> Качество воды</span>
+          <span><i class="swatch waste" aria-hidden="true"></i> Места накопления ТКО</span>
+          <span><i class="swatch pending" aria-hidden="true"></i> Требует проверки</span>
+          <span><i class="group-key" aria-hidden="true">3</i> Группа объектов</span>
+        </div>
+      </div>
+    </section>
+    <noscript><p>Для интерактивной карты требуется JavaScript. <a href="objects.csv">Скачать таблицу объектов</a>.</p></noscript>
+    <p id="load-error" class="error" role="alert" hidden>Не удалось открыть карту. Убедитесь, что все файлы распакованы вместе. <a href="objects.csv">Скачать таблицу объектов</a>.</p>
+    <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><p><strong>Учебная карта.</strong> Сведения за 2024 год могут быть неполными или устаревшими. Проверяйте дату и источник в карточке объекта.</p></div>
+    <section class="info" aria-label="Данные и официальные обращения">
+      <article id="about">
+        <h2>Как читать данные</h2>
+        <p>Водные точки показывают результаты наблюдений за 2024 год. Метка с пунктиром означает, что положение створа ориентировочное. Для площадок твёрдых коммунальных отходов (ТКО) статус подтверждает запись в городском перечне на дату документа. Текущее состояние площадок требует отдельной проверки.</p>
+        <div class="links"><a href="sources.html">Источники и условия использования ↗</a><a href="objects.csv" download>Скачать CSV ↓</a></div>
+      </article>
+      <article id="contacts">
+        <h2>Куда сообщить о проблеме</h2>
+        <p>Раздельное накопление отходов помогает направлять материалы на переработку. Наблюдения за водой позволяют отследить изменения её состава. Если вы заметили захламление или признаки загрязнения, укажите в обращении общедоступный ориентир, дату и описание наблюдения.</p>
+        <div class="links"><a href="https://rpn.gov.ru/petition/" target="_blank" rel="noopener noreferrer">Приёмная Росприроднадзора ↗</a><a href="https://rpn.gov.ru/regions/77/contacts/" target="_blank" rel="noopener noreferrer">Контакты управления по Москве ↗</a></div>
+      </article>
+    </section>
+  </main>
+  <dialog id="object-dialog" aria-labelledby="dialog-title">
+    <button type="button" class="dialog-close" aria-label="Закрыть карточку">×</button>
+    <div id="dialog-content"></div>
+    <button id="locate" type="button">Показать на карте</button>
+  </dialog>
+  <footer class="shell footer">Экоатлас · Учебный проект МГРИ</footer>
+</body>
+</html>
